@@ -143,13 +143,15 @@ RUN for PACKAGE in libegl-mesa0 libgbm1 libglx-mesa0; do \
     done \
     && rm -rf /tmp/*
 
+# the plugins compile their translations with lrelease, which is not on the PATH
 RUN --mount=type=bind,from=builder,source=/runtime,target=/runtime \
     apt-get update \
     && xargs -a /runtime/packages.txt apt-get install -y --no-install-recommends \
       ca-certificates libqca-qt6-plugins libqt6sql6-sqlite pyqt6-dev-tools python3 python3-numpy python3-pip \
       python3-psycopg python3-psycopg2 python3-pydantic python3-pyqt6 python3-pyqt6.qsci python3-pyqt6.qtpositioning \
-      python3-pytest python3-yaml qt6-qpa-plugins tini xvfb \
-    && rm -rf /var/lib/apt/lists/*
+      python3-pytest python3-yaml qt6-l10n-tools qt6-qpa-plugins tini xvfb \
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -s /usr/lib/qt6/bin/lconvert /usr/lib/qt6/bin/lrelease /usr/lib/qt6/bin/lupdate /usr/local/bin/
 
 COPY --from=builder /install/ /
 RUN ldconfig

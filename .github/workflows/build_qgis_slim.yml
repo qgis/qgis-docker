@@ -201,6 +201,8 @@ jobs:
           docker run --rm -v $(pwd)/server/test/data:/data ${IMAGE}:${{ matrix.qgis.name }} bash -c '
             set -e
             qgis_process --version
+            # the plugins compile their translations with lrelease
+            lrelease -version
             qgis_process run native:buffer --INPUT=/data/test_project/layers/layer.gpkg --DISTANCE=1 --OUTPUT=/tmp/buffer.parquet
             ogrinfo -so -al /tmp/buffer.parquet | grep -q "Feature Count: [1-9]"
             # the Python plugins are loaded and their algorithms listed

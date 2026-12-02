@@ -18,7 +18,9 @@ RUN apt update && apt install -y gnupg wget && \
       python3-pytest python3-mock python3-pexpect xvfb && \
     # Install Qt5 or Qt6 tools depending on the QGIS version (4.x+ uses Qt6)
     if dpkg -l python3-pyqt6 > /dev/null 2>&1; then \
-      apt-get install -y qt6-tools-dev-tools pyqt6-dev-tools; \
+      apt-get install -y qt6-tools-dev-tools qt6-l10n-tools pyqt6-dev-tools && \
+      # the Qt6 translation tools are not on the PATH, unlike the ones of Qt5
+      ln -s /usr/lib/qt6/bin/lconvert /usr/lib/qt6/bin/lrelease /usr/lib/qt6/bin/lupdate /usr/local/bin/; \
     else \
       apt-get install -y qttools5-dev-tools pyqt5-dev-tools; \
     fi && \
