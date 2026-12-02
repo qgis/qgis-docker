@@ -162,6 +162,8 @@ jobs:
           docker run --rm qgis/${{ env.DOCKER_TAG }}:nightly which qgis_testrunner.sh
           docker run --rm qgis/${{ env.DOCKER_TAG }}:nightly test -f /usr/bin/qgis_startup.py
           docker run --rm qgis/${{ env.DOCKER_TAG }}:nightly test -f /usr/bin/qgis_testrunner.py
+          # the plugins compile their translations with lrelease
+          docker run --rm qgis/${{ env.DOCKER_TAG }}:nightly lrelease -version
           # Run qgis_setup.sh and verify it creates config directories
           docker run --rm -e QT_QPA_PLATFORM=offscreen qgis/${{ env.DOCKER_TAG }}:nightly \
             bash -c 'qgis_setup.sh && test -d /root/.local/share/QGIS/QGIS3/profiles/default/QGIS && test -f /root/.local/share/QGIS/QGIS3/startup.py'
